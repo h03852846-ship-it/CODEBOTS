@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html class="dark scroll-smooth" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CODEBOTS — تعلّم. برمج. ابتكر.</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="js/tailwind-config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+<div id="auth-toast" class="auth-toast" role="status" aria-live="polite" aria-atomic="true" hidden>
+  <span class="material-symbols-outlined auth-toast-icon" id="auth-toast-icon" aria-hidden="true">check_circle</span>
+  <div class="auth-toast-copy">
+    <strong id="auth-toast-title">تم تسجيل الدخول بنجاح</strong>
+    <p id="auth-toast-message">يمكنك الآن استخدام المنصة.</p>
+  </div>
+  <button type="button" id="auth-toast-close" class="auth-toast-close" aria-label="إغلاق الرسالة">×</button>
+</div>
+<div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- 1. شريط التنقل العلوي -->
+<header class="sticky top-0 z-40 bg-surface-container-low border-b border-outline">
+<div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+<a class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" href="#hero">
+<div class="w-9 h-9 rounded-DEFAULT bg-primary-container border border-primary/40 flex items-center justify-center text-primary">
+<span aria-hidden="true" class="material-symbols-outlined text-title-lg">code_blocks</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline text-title-md text-on-surface tracking-wide" data-design-text-token="title-md">CODEBOTS</span>
+<span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">تعلّم. برمج. ابتكر.</span>
+</div>
+</a>
+<nav aria-label="التنقل الرئيسي" class="hidden md:flex items-center gap-gutter-lg">
+<a class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg" href="#hero">الرئيسية</a>
+<a class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg" href="#courses">الكورسات</a>
+<a class="font-label text-label-lg text-on-surface-variant hover:text-tertiary transition-colors duration-state-change" data-design-text-token="label-lg" href="#extras">حاجات هاتسعدك</a>
+<a class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg" href="#about">عن المنصة</a>
+</nav>
+<div class="flex items-center gap-gutter-sm">
+<button class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-md bg-surface-container text-on-surface border border-outline font-label text-label-lg transition-colors duration-state-change hover:border-primary hover:text-primary" data-design-text-token="label-lg" id="header-login-btn" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-title-md text-primary">login</span>
+<span id="header-login-label">تسجيل الدخول</span>
+</button>
+<a class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-on-primary-container" data-design-text-token="label-lg" href="#courses">
+<span>تصفح الدروس</span>
+</a>
+<button aria-controls="mobile-nav-drawer" aria-expanded="false" aria-label="فتح قائمة التنقل" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-container text-on-surface border border-outline hover:border-primary hover:text-primary" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" id="mobile-menu-btn" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-title-lg">menu</span>
+</button>
+</div>
+</div>
+<!-- قائمة الهاتف المتجاوبة -->
+<div class="md:hidden border-t border-outline bg-surface-container-low px-gutter-md py-gutter-md" hidden="" id="mobile-nav-drawer">
+<nav aria-label="تنقل الهاتف" class="flex flex-col gap-gutter-sm">
+<a class="mobile-nav-link px-gutter-md py-2.5 rounded-DEFAULT font-label text-label-lg text-on-surface hover:bg-surface-container" href="#hero">الرئيسية</a>
+<a class="mobile-nav-link px-gutter-md py-2.5 rounded-DEFAULT font-label text-label-lg text-on-surface-variant hover:bg-surface-container hover:text-primary" href="#courses">الكورسات التعليمية</a>
+<a class="mobile-nav-link px-gutter-md py-2.5 rounded-DEFAULT font-label text-label-lg text-on-surface-variant hover:bg-surface-container hover:text-tertiary" href="#extras">حاجات هاتسعدك</a>
+<a class="mobile-nav-link px-gutter-md py-2.5 rounded-DEFAULT font-label text-label-lg text-on-surface-variant hover:bg-surface-container hover:text-primary" href="#about">عن المنصة</a>
+<button class="text-right px-gutter-md py-2.5 rounded-DEFAULT font-label text-label-lg text-primary hover:bg-surface-container" id="mobile-login-btn" type="button">تسجيل الدخول</button>
+</nav>
+</div>
+</header>
+<main class="flex-1">
+<!-- 2. القسم الرئيسي الذي يقدم المنصة -->
+<section class="border-b border-outline-variant bg-surface" id="hero">
+<div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-12 md:py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+<div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+<div class="inline-flex items-center gap-gutter-sm self-start px-gutter-md py-1.5 rounded-full bg-surface-container-low border border-primary/30">
+<span aria-hidden="true" class="material-symbols-outlined text-primary text-title-md">verified</span>
+<span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">مبادرة تعليمية عربية — برعاية <span class="font-bold tracking-wider text-primary" dir="ltr" style="font-family: 'Space Grotesk', sans-serif;">7AMZAWI&amp;ZAINO</span></span>
+</div>
+<div class="flex flex-col gap-gutter-sm">
+<h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+                تعلّم. برمج. ابتكر.
+              </h1>
+<p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+                منصة <strong class="text-primary font-semibold">CODEBOTS</strong> التعليمية العربية للمبتدئين والمهتمين بالتكنولوجيا. نقدّم لك دروسًا مفهومة وتدريجية في البرمجة وصناعة البوتات والأمن السيبراني والتوعية الرقمية، مدعومة باختبارات تفاعلية وتصحيح فوري.
+              </p>
+</div>
+<div class="flex flex-wrap items-center gap-gutter-md">
+<a class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" href="#courses">
+<span data-design-text-token="label-lg">ابدأ استكشاف الكورسات</span>
+<span aria-hidden="true" class="material-symbols-outlined text-title-md">arrow_back</span>
+</a>
+<a class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-surface-container-low text-on-surface border border-outline font-label text-label-lg transition-colors duration-state-change hover:border-tertiary hover:text-tertiary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" href="#extras">
+<span aria-hidden="true" class="material-symbols-outlined text-title-md text-tertiary">auto_awesome</span>
+<span data-design-text-token="label-lg">حاجات هاتسعدك</span>
+</a>
+</div>
+</div>
+<div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-gutter-md">
+<article class="bg-surface-container-low border border-outline border-r-4 border-r-primary rounded-lg p-gutter-lg flex items-center gap-gutter-md transition-colors duration-state-change hover:bg-surface-container">
+<div class="w-12 h-12 rounded-md bg-primary-container text-primary flex items-center justify-center shrink-0">
+<span aria-hidden="true" class="material-symbols-outlined text-headline-md">menu_book</span>
+</div>
+<div>
+<p class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">18 درسًا متكاملًا</p>
+<p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">في البرمجة، Termux، Kali Linux، والواتساب</p>
+</div>
+</article>
+<article class="bg-surface-container-low border border-outline border-r-4 border-r-secondary rounded-lg p-gutter-lg flex items-center gap-gutter-md transition-colors duration-state-change hover:bg-surface-container">
+<div class="w-12 h-12 rounded-md bg-secondary-container text-secondary flex items-center justify-center shrink-0">
+<span aria-hidden="true" class="material-symbols-outlined text-headline-md">quiz</span>
+</div>
+<div>
+<p class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">اختبارات تفاعلية</p>
+<p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">تصحيح فوري مع توضيح السبب وإمكانية الإعادة</p>
+</div>
+</article>
+<article class="sm:col-span-2 lg:col-span-1 bg-surface-container-low border border-outline border-r-4 border-r-tertiary rounded-lg p-gutter-lg flex items-center gap-gutter-md transition-colors duration-state-change hover:bg-surface-container">
+<div class="w-12 h-12 rounded-md bg-tertiary-container text-tertiary flex items-center justify-center shrink-0">
+<span aria-hidden="true" class="material-symbols-outlined text-headline-md">shield_lock</span>
+</div>
+<div>
+<p class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">محتوى دفاعي وقانوني</p>
+<p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">توعية رقمية وحماية حسابات دون أي وعود غير مضمونة</p>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- 3 & 4. قسم الكورسات التعليمية + فلاتر تصنيف المحتوى + البحث -->
+<section class="py-12 md:py-section border-b border-outline-variant" id="courses">
+<div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
+<div class="flex flex-col gap-gutter-xs">
+<h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">الكورسات والدروس التعليمية</h2>
+<p class="font-body text-body-lg text-on-surface-variant" data-design-text-token="body-lg">
+                تصفح الدروس حسب المجال أو ابحث بالعنوان، وافتح أي درس لقراءة الشرح الكامل وخوض الاختبار التفاعلي.
+              </p>
+</div>
+<!-- فلاتر تصنيف المحتوى الأربعة -->
+<div aria-label="فلاتر تصنيف المحتوى" class="flex flex-wrap items-center gap-gutter-sm" role="group">
+<button aria-pressed="true" class="filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change" data-filter="all" type="button">
+<span data-design-text-token="label-lg">كل المجالات</span>
+</button>
+<button aria-pressed="false" class="filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-surface-container-low text-on-surface-variant border border-outline font-label text-label-lg transition-colors duration-state-change hover:border-primary hover:text-on-surface" data-filter="programming" type="button">
+<span data-design-text-token="label-lg">البرمجة</span>
+</button>
+<button aria-pressed="false" class="filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-surface-container-low text-on-surface-variant border border-outline font-label text-label-lg transition-colors duration-state-change hover:border-secondary hover:text-on-surface" data-filter="bots" type="button">
+<span data-design-text-token="label-lg">بوتات</span>
+</button>
+<button aria-pressed="false" class="filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-surface-container-low text-on-surface-variant border border-outline font-label text-label-lg transition-colors duration-state-change hover:border-tertiary hover:text-on-surface" data-filter="extras" type="button">
+<span data-design-text-token="label-lg">حاجات هاتسعدك</span>
+</button>
+</div>
+</div>
+<!-- شريط البحث وعداد الدروس -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md bg-surface-container-low border border-outline rounded-lg p-gutter-md">
+<span class="font-label text-label-lg text-on-surface-variant tabular-nums" data-design-text-token="label-lg" id="courses-count-label">يعرض 18 درسًا تعليميًا</span>
+<div class="relative w-full sm:w-80">
+<span aria-hidden="true" class="material-symbols-outlined text-on-surface-variant text-title-md absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input aria-label="ابحث في الكورسات" class="w-full pr-10 pl-3 py-2 rounded-md bg-surface border border-outline text-on-surface placeholder:text-on-surface-variant font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary" id="course-search-input" placeholder="ابحث عن درس (Python، Kali، واتساب...)" type="search"/>
+</div>
+</div>
+<!-- شبكة بطاقات الكورسات -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch" id="courses-grid">
+<!-- يتم توليد البطاقات عبر JavaScript للحفاظ على النظافة وتوحيد البيانات -->
+</div>
+<div class="rounded-lg bg-surface-container-low border border-outline p-gutter-xl text-center" hidden="" id="courses-empty-state">
+<p class="font-body text-body-lg text-on-surface-variant" data-design-text-token="body-lg">لا توجد دروس مطابقة لبحثك. جرّب كلمة أخرى أو اختر «كل المجالات».</p>
+</div>
+<!-- 6. قسم «حاجات هاتسعدك» -->
+<div class="bg-surface-container-low border border-outline rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg" id="extras">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+<div class="flex flex-col gap-gutter-xs">
+<div class="inline-flex items-center gap-gutter-sm self-start px-3 py-1 rounded-full bg-tertiary-container text-on-tertiary-container">
+<span aria-hidden="true" class="material-symbols-outlined text-title-md">auto_awesome</span>
+<span class="font-label text-label-sm" data-design-text-token="label-sm">محتوى إضافي مختصر — ليس كورسًا تعليميًا</span>
+</div>
+<h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">قسم «حاجات هاتسعدك» — قائمة بوتات</h3>
+<p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  قائمة مختصرة تضم 18 اسم بوت برعاية <span class="font-bold tracking-wider text-primary" dir="ltr" style="font-family: 'Space Grotesk', sans-serif;">7AMZAWI&amp;ZAINO</span> كمرجع سريع. يمكنك نسخ المعرف مباشرة.
+                </p>
+</div>
+<button class="self-start md:self-center inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-md bg-tertiary-container text-on-tertiary-container border border-tertiary/30 font-label text-label-lg hover:bg-tertiary hover:text-on-tertiary transition-colors duration-state-change shrink-0" id="copy-all-bots-btn" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-title-md">content_copy</span>
+<span data-design-text-token="label-lg">نسخ القائمة كاملة</span>
+</button>
+</div>
+<!-- تنبيه الأمان والموثوقية -->
+<div class="rounded-lg bg-surface-container border border-warning/40 p-gutter-md flex items-start gap-gutter-md" role="alert">
+<span aria-hidden="true" class="material-symbols-outlined text-warning text-headline-md shrink-0 mt-0.5">warning</span>
+<div class="flex flex-col gap-gutter-xs">
+<p class="font-title text-title-md text-warning" data-design-text-token="title-md">تنبيه أمني هام وإخلاء مسؤولية</p>
+<p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  هذه الأسماء واردة من مقدم المحتوى ولم يتم التحقق من موثوقيتها أو استمرار عملها، ولا تُعد خدمات مضمونة أو آمنة. يُحذّر بشدة من استخدام الأرقام العامة أو المشتركة لاستقبال رموز التحقق (OTP) للحسابات الشخصية أو البنكية أو المالية.
+                </p>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-sm" id="bots-extras-grid">
+<!-- يتم توليد قائمة البوتات الـ 18 هنا -->
+</div>
+</div>
+</div>
+</section>
+<!-- 6. قسم تشجيعي لبدء رحلة التعلم -->
+<section class="py-12 md:py-section border-b border-outline-variant bg-surface-container-low/40">
+<div class="max-w-5xl mx-auto px-gutter-md md:px-page-margin">
+<div class="bg-surface-container-low border border-primary/40 rounded-xl p-gutter-xl text-center flex flex-col items-center gap-gutter-lg">
+<div class="w-14 h-14 rounded-full bg-primary-container text-primary flex items-center justify-center">
+<span aria-hidden="true" class="material-symbols-outlined text-headline-lg">rocket_launch</span>
+</div>
+<div class="flex flex-col gap-gutter-sm max-w-2xl">
+<h2 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+                جاهز لتبدأ رحلتك التقنية خطوة بخطوة؟
+              </h2>
+<p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+                لا تحتاج إلى خبرة مسبقة أو تسجيل حساب. افتح أول درس الآن، طبّق الأوامر والأمثلة، واختبر فهمك فورًا.
+              </p>
+</div>
+<div class="flex flex-wrap items-center justify-center gap-gutter-md">
+<button class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3 rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="start-first-lesson-btn" type="button">
+<span data-design-text-token="label-lg">افتح الدرس الأول: شرح لغات البرمجة</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- 7. قسم التعريف بالمنصة -->
+<section class="py-12 md:py-section" id="about">
+<div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+<div class="lg:col-span-5 flex flex-col gap-gutter-md">
+<h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">عن منصة CODEBOTS</h2>
+<p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              تهدف منصة <strong class="text-on-surface">CODEBOTS</strong> إلى سد فجوة المحتوى التقني العربي للمبتدئين عبر تقديم شروحات واضحة ومتدرجة في البرمجة، وأدوات Termux وKali Linux، وحماية الحسابات والخصوصية الرقمية، وخدمات واتساب والبوتات.
+            </p>
+<p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              المنصة برعاية <strong class="font-bold tracking-wider text-primary" dir="ltr" style="font-family: 'Space Grotesk', sans-serif;">7AMZAWI&amp;ZAINO</strong>. جميع الدروس متاحة للتصفح مع اختبارات تفاعلية وتصحيح فوري عبر بوابة تسجيل الدخول المحلية.
+            </p>
+</div>
+<div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+<article class="bg-surface-container-low border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+<span aria-hidden="true" class="material-symbols-outlined text-primary text-headline-md">translate</span>
+<h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">محتوى عربي منظم</h3>
+<p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">شرح المصطلحات التقنية بالعربية مع إبقاء الأوامر البرمجية بصيغتها الدقيقة.</p>
+</article>
+<article class="bg-surface-container-low border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+<span aria-hidden="true" class="material-symbols-outlined text-secondary text-headline-md">gavel</span>
+<h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">التزام تعليمي وقانوني</h3>
+<p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">دروس الأمن السيبراني تركّز على الدفاع والحماية والفحص المصرح به فقط.</p>
+</article>
+<article class="bg-surface-container-low border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+<span aria-hidden="true" class="material-symbols-outlined text-tertiary text-headline-md">content_copy</span>
+<h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">نماذج وأوامر جاهزة للنسخ</h3>
+<p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">أوامر Termux وKali ونماذج مراجعة واتساب بنسخ فوري بضغطة زر.</p>
+</article>
+<article class="bg-surface-container-low border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+<span aria-hidden="true" class="material-symbols-outlined text-primary text-headline-md">fact_check</span>
+<h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">تقييم فوري وتوضيح الأسباب</h3>
+<p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">كل اختبار يعرض النتيجة فورًا مع شرح سبب صحة الإجابة أو خطئها.</p>
+</article>
+</div>
+</div>
+</section>
+</main>
+<!-- 8. تذييل الموقع -->
+<footer class="border-t border-outline bg-surface-container-low">
+<div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl flex flex-col md:flex-row items-center justify-between gap-gutter-md">
+<div class="flex flex-col sm:flex-row items-center gap-gutter-sm text-center sm:text-right">
+<span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">CODEBOTS</span>
+<span class="hidden sm:inline text-on-surface-variant">•</span>
+<span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">تعلّم. برمج. ابتكر.</span>
+<span class="hidden sm:inline text-on-surface-variant">•</span>
+<span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">برعاية <span class="font-bold tracking-wider text-primary" dir="ltr" style="font-family: 'Space Grotesk', sans-serif;">7AMZAWI&amp;ZAINO</span></span>
+</div>
+<div class="flex flex-wrap items-center justify-center gap-gutter-md">
+<a class="font-label text-label-sm text-on-surface-variant hover:text-primary" data-design-text-token="label-sm" href="#courses">الكورسات</a>
+<a class="font-label text-label-sm text-on-surface-variant hover:text-tertiary" data-design-text-token="label-sm" href="#extras">حاجات هاتسعدك</a>
+<a class="font-label text-label-sm text-on-surface-variant hover:text-primary" data-design-text-token="label-sm" href="#about">عن المنصة</a>
+</div>
+</div>
+</footer>
+</div>
+<!-- نافذة عرض الدرس والاختبار التفاعلي -->
+<dialog aria-describedby="modal-lesson-desc" aria-labelledby="modal-lesson-title" class="w-[calc(100%-24px)] max-w-4xl rounded-xl bg-surface-container-low text-on-surface border border-outline p-0 my-auto mx-auto shadow-2xl" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" id="lesson-modal">
+<header class="flex items-start justify-between gap-gutter-md p-gutter-lg border-b border-outline-variant bg-surface-container">
+<div class="flex flex-col gap-gutter-xs">
+<div class="flex flex-wrap items-center gap-gutter-sm">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" id="modal-lesson-category">التصنيف</span>
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-low border border-outline text-on-surface-variant font-label text-label-sm tabular-nums" id="modal-lesson-quiz-badge"></span>
+</div>
+<h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md" id="modal-lesson-title">عنوان الدرس</h2>
+<p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md" id="modal-lesson-desc">وصف الدرس</p>
+</div>
+<button aria-label="إغلاق الدرس" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-container-low text-on-surface-variant border border-outline hover:text-primary hover:border-primary shrink-0" id="modal-close-btn" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-title-lg">close</span>
+</button>
+</header>
+<div class="p-gutter-lg max-h-[696px] overflow-y-auto flex flex-col gap-gutter-xl" data-stitch-vh="max-h-[696px]===max-h-[68vh]" id="modal-lesson-body">
+<!-- محتوى الدرس والاختبار يتم حقنه هنا -->
+</div>
+<footer class="flex items-center justify-between gap-gutter-md p-gutter-lg border-t border-outline-variant bg-surface-container">
+<span class="font-label text-label-sm text-on-surface-variant">منصة CODEBOTS التعليمية</span>
+<button class="px-gutter-lg py-2.5 rounded-md bg-surface-container-low text-on-surface border border-outline font-label text-label-lg hover:border-primary hover:text-primary transition-colors duration-state-change" id="modal-footer-close-btn" type="button">
+<span data-design-text-token="label-lg">إغلاق والعودة للموقع</span>
+</button>
+</footer>
+</dialog>
+<!-- نافذة تسجيل الدخول -->
+<dialog aria-labelledby="login-modal-title" class="w-[calc(100%-24px)] max-w-lg rounded-xl bg-surface-container-low text-on-surface border border-outline p-0 my-auto mx-auto shadow-2xl" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" id="login-modal">
+<header class="flex items-start justify-between gap-gutter-md p-gutter-lg border-b border-outline-variant bg-surface-container">
+<div class="flex items-start gap-gutter-md">
+<div class="w-11 h-11 rounded-lg bg-primary-container text-primary border border-primary/30 flex items-center justify-center shrink-0">
+<span aria-hidden="true" class="material-symbols-outlined text-title-lg">lock_person</span>
+</div>
+<div class="flex flex-col gap-gutter-xs">
+<span class="inline-flex items-center self-start px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">CODEBOTS</span>
+<h2 class="font-headline text-headline-md text-on-surface" id="login-modal-title">تسجيل الدخول</h2>
+<p class="font-body text-body-md text-on-surface-variant" id="login-modal-subtitle">سجّل دخولك لفتح الدروس والاختبارات التفاعلية.</p>
+</div>
+</div>
+<button aria-label="إغلاق نافذة تسجيل الدخول" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-container-low text-on-surface-variant border border-outline hover:text-primary hover:border-primary shrink-0" id="login-close-btn" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-title-lg">close</span>
+</button>
+</header>
+<div class="px-gutter-lg pt-gutter-lg">
+<div aria-label="وضع الحساب" class="grid grid-cols-2 gap-gutter-xs p-1 rounded-lg bg-surface border border-outline" role="tablist">
+<button aria-selected="true" class="px-gutter-md py-2 rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change" id="login-tab-signin" role="tab" type="button">تسجيل الدخول</button>
+<button aria-selected="false" class="px-gutter-md py-2 rounded-md bg-transparent text-on-surface-variant font-label text-label-lg hover:text-on-surface transition-colors duration-state-change" id="login-tab-signup" role="tab" type="button">إنشاء حساب جديد</button>
+</div>
+</div>
+<form class="p-gutter-lg flex flex-col gap-gutter-md" id="login-form" novalidate="">
+<div class="flex flex-col gap-gutter-xs" hidden="" id="login-fullname-field">
+<label class="font-label text-label-lg text-on-surface" for="login-fullname-input">الاسم الكامل</label>
+<input autocomplete="name" class="w-full px-3 py-2.5 rounded-md bg-surface border border-outline text-on-surface placeholder:text-on-surface-variant/60 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none" id="login-fullname-input" placeholder="مثال: أحمد محمد" type="text"/>
+</div>
+<div class="flex flex-col gap-gutter-xs">
+<label class="font-label text-label-lg text-on-surface" for="login-email-input">البريد الإلكتروني أو اسم المستخدم</label>
+<input autocomplete="username" class="w-full px-3 py-2.5 rounded-md bg-surface border border-outline text-on-surface placeholder:text-on-surface-variant/60 font-code text-code-md text-left focus:border-primary focus:ring-1 focus:ring-primary outline-none" dir="ltr" id="login-email-input" placeholder="name@example.com" type="text"/>
+</div>
+<div class="flex flex-col gap-gutter-xs">
+<label class="font-label text-label-lg text-on-surface" for="login-password-input">كلمة المرور</label>
+<div class="relative">
+<input autocomplete="current-password" class="w-full pl-11 pr-3 py-2.5 rounded-md bg-surface border border-outline text-on-surface placeholder:text-on-surface-variant/60 font-code text-code-md text-left focus:border-primary focus:ring-1 focus:ring-primary outline-none" dir="ltr" id="login-password-input" placeholder="••••••••" type="password"/>
+<button aria-label="إظهار كلمة المرور" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-sm flex items-center justify-center text-on-surface-variant hover:text-primary" id="login-toggle-pass-btn" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-title-md" id="login-toggle-pass-icon">visibility</span>
+</button>
+</div>
+</div>
+<div class="rounded-md p-gutter-md flex items-start gap-gutter-sm" hidden="" id="login-feedback">
+<span aria-hidden="true" class="material-symbols-outlined text-title-lg shrink-0 mt-0.5" id="login-feedback-icon">info</span>
+<div class="flex flex-col gap-gutter-xs">
+<p class="font-title text-title-md" id="login-feedback-title"></p>
+<p class="font-body text-body-md text-on-surface" id="login-feedback-body"></p>
+</div>
+</div>
+<button class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container transition-colors duration-state-change" type="submit">
+<span aria-hidden="true" class="material-symbols-outlined text-title-md">login</span>
+<span id="login-submit-label">دخول إلى المنصة</span>
+</button>
+
+</form>
+</dialog>
+<script src="js/app.js"></script>
+</body></html>

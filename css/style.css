@@ -1,0 +1,52 @@
+.material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    dialog::backdrop {
+      background-color: rgba(8, 13, 25, 0.85);
+    }
+  
+
+/* Detailed lessons transferred from the original CODEBOTS learning library */
+#modal-lesson-body .lesson-content{direction:rtl;width:100%;min-width:0;color:#dbe7f5;line-height:1.95;font-size:0.96rem}
+#modal-lesson-body .lesson-content h3{font-family:inherit;font-size:1.1rem;font-weight:800;color:#8ee8f2;margin:1.65rem 0 .55rem;line-height:1.6}
+#modal-lesson-body .lesson-content h3:first-child{margin-top:0}
+#modal-lesson-body .lesson-content p,#modal-lesson-body .lesson-content li{color:#c5d2e4;line-height:1.95;font-size:.93rem}
+#modal-lesson-body .lesson-content ul,#modal-lesson-body .lesson-content ol{padding-right:1.45rem;margin:.5rem 0 1rem;display:flex;flex-direction:column;gap:.35rem}
+#modal-lesson-body .lesson-content .lesson-note{border-right:3px solid #9b8cff;background:rgba(155,140,255,.09);padding:.85rem 1rem;border-radius:.7rem;color:#e0dbff;margin:.9rem 0;font-size:.9rem}
+#modal-lesson-body .lesson-content .lesson-step{background:#121f34;border:1px solid rgba(142,232,242,.16);border-radius:.85rem;padding:1rem 1.1rem;margin:.8rem 0}
+#modal-lesson-body .lesson-content .lesson-step strong{display:block;color:#8ee8f2;margin-bottom:.35rem}
+#modal-lesson-body .lesson-content .lesson-summary{background:rgba(142,232,242,.08);border:1px solid rgba(142,232,242,.18);border-radius:.8rem;padding:.9rem 1rem;margin:1rem 0;color:#def8fb}
+#modal-lesson-body .lesson-content .lesson-tip{border-right:3px solid #e5b85c;background:rgba(229,184,92,.08);padding:.85rem 1rem;border-radius:.7rem;margin:.9rem 0;color:#f6e6bc}
+#modal-lesson-body .lesson-content .lesson-intro-grid,#modal-lesson-body .lesson-content .lesson-concepts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:.75rem;margin:1rem 0}
+#modal-lesson-body .lesson-content .lesson-intro-grid>*,#modal-lesson-body .lesson-content .lesson-concepts>*{background:#121f34;border:1px solid rgba(142,232,242,.15);border-radius:.75rem;padding:.85rem}
+#modal-lesson-body .lesson-content pre,#modal-lesson-body .lesson-content .code-block{direction:ltr;text-align:left;white-space:pre;overflow-x:auto;background:#081321;border:1px solid rgba(142,232,242,.16);border-radius:.75rem;padding:1rem;color:#b6f3f8;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.84rem;line-height:1.7;margin:.8rem 0}
+#modal-lesson-body .lesson-content code{direction:ltr;unicode-bidi:embed;color:#b6f3f8;background:rgba(142,232,242,.09);padding:.12rem .3rem;border-radius:.25rem;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+#modal-lesson-body .lesson-content .template-text{white-space:pre-line;overflow-wrap:anywhere;background:#0b1727;border:1px solid rgba(142,232,242,.13);border-radius:.6rem;padding:.85rem;margin:.45rem 0}
+#modal-lesson-body .lesson-content .lesson-author-strip{display:flex;align-items:center;gap:.5rem;border:1px solid rgba(142,232,242,.22);background:rgba(142,232,242,.07);color:#a9eff5;border-radius:.65rem;padding:.65rem .85rem;margin:0 0 1.15rem;font-size:.85rem}
+#modal-lesson-body .lesson-content .lesson-author-strip .material-symbols-outlined{font-size:1.1rem}
+#modal-lesson-body .lesson-content a{color:#8ee8f2;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+#modal-lesson-body .lesson-content table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}
+#modal-lesson-body .lesson-content th,#modal-lesson-body .lesson-content td{border:1px solid rgba(142,232,242,.18);padding:.6rem;text-align:right}
+#modal-lesson-body .lesson-content .quick-list{columns:2;column-gap:1.4rem}
+@media(max-width:640px){#modal-lesson-body .lesson-content{font-size:.9rem}#modal-lesson-body .lesson-content h3{font-size:1rem}#modal-lesson-body .lesson-content .quick-list{columns:1}#modal-lesson-body .lesson-content pre{font-size:.76rem}}
+
+    .auth-toast{position:fixed;z-index:9999;top:1rem;left:50%;transform:translateX(-50%);width:min(92vw,34rem);display:flex;align-items:flex-start;gap:.8rem;padding:1rem 1.1rem;border-radius:.85rem;background:#10251f;border:1px solid rgba(74,222,128,.55);box-shadow:0 18px 50px rgba(0,0,0,.38);color:#ecfdf5}
+    .auth-toast[hidden]{display:none!important}
+    .auth-toast-icon{color:#4ade80;font-size:1.6rem;line-height:1.4;flex-shrink:0}
+    .auth-toast-copy{min-width:0;flex:1}
+    .auth-toast-copy strong{display:block;font-weight:700;margin-bottom:.2rem}
+    .auth-toast-copy p{margin:0;color:#c7f9d9;font-size:.9rem;line-height:1.55}
+    .auth-toast-close{border:0;background:transparent;color:#d1fae5;font-size:1.5rem;line-height:1;cursor:pointer;padding:0 .2rem}
+    .auth-toast[data-kind="error"]{background:#2a171b;border-color:rgba(248,113,113,.6);color:#fff1f2}
+    .auth-toast[data-kind="error"] .auth-toast-icon{color:#f87171}
+    .auth-toast[data-kind="error"] .auth-toast-copy p{color:#fecdd3}
+    @media(max-width:640px){.auth-toast{top:.65rem;padding:.85rem}.auth-toast-copy p{font-size:.84rem}}
